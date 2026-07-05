@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HP DigiWorld — Digital Products, Courses & AI Art</title>
+<meta name="description" content="HP DigiWorld — Premium digital products, AI art, e-books, planners, gaming guides and mini courses. Buy via WhatsApp & Telegram. 100% instant delivery."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0A0A0F;
+    --bg2:      #111118;
+    --bg3:      #18181F;
+    --card:     #1C1C25;
+    --border:   #2A2A38;
+    --cyan:     #00E5FF;
+    --purple:   #A855F7;
+    --pink:     #FF4D8D;
+    --orange:   #FF7D3B;
+    --green:    #00E096;
+    --white:    #F0F0FF;
+    --muted:    #8888AA;
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'Space Grotesk', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6%;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #000 !important; padding: 8px 20px; border-radius: 50px;
+    font-weight: 700 !important; font-size: 0.85rem !important;
+  }
+  .nav-cta:hover { opacity: 0.9; color: #000 !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,229,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);
+    color: var(--cyan); padding: 6px 18px; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 600; margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge::before { content: '●'; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .grad-text {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 50%, var(--pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted);
+    max-width: 600px; margin: 0 auto 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #000; padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,229,255,0.5); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border); padding: 14px 32px; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--purple); background: rgba(168,85,247,0.1); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 6%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 540px; margin-bottom: 56px; }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-wrap {
+    background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex; gap: 48px; width: max-content;
+    animation: marquee 25s linear infinite;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.9rem; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .marquee-item span { color: var(--cyan); font-size: 1.1rem; }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--bg2); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+  }
+  .product-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px; position: relative;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    transition: opacity 0.3s;
+    background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(168,85,247,0.05));
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--purple); box-shadow: 0 20px 60px rgba(168,85,247,0.2); }
+  .product-card:hover::before { opacity: 1; }
+  .product-icon {
+    font-size: 2.4rem; margin-bottom: 16px;
+    width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+    background: var(--bg3); border-radius: 14px;
+  }
+  .product-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 50px;
+    margin-bottom: 12px;
+  }
+  .tag-cyan { background: rgba(0,229,255,0.15); color: var(--cyan); }
+  .tag-purple { background: rgba(168,85,247,0.15); color: var(--purple); }
+  .tag-pink { background: rgba(255,77,141,0.15); color: var(--pink); }
+  .tag-orange { background: rgba(255,125,59,0.15); color: var(--orange); }
+  .tag-green { background: rgba(0,224,150,0.15); color: var(--green); }
+
+  .product-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .product-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; line-height: 1.55; }
+  .product-price {
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .price-inr { color: var(--cyan); }
+  .price-usd { color: var(--muted); font-size: 0.9rem; font-weight: 500; margin-left: 6px; }
+  .btn-buy {
+    display: block; text-align: center; width: 100%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #000; padding: 12px; border-radius: 50px;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-buy:hover { opacity: 0.88; transform: scale(1.02); }
+
+  /* ── COURSES ── */
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;
+  }
+  .course-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,229,255,0.15); border-color: var(--cyan); }
+  .course-header {
+    padding: 28px 28px 20px;
+    background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(168,85,247,0.08));
+    border-bottom: 1px solid var(--border);
+  }
+  .course-number {
+    font-family: var(--font-display); font-size: 3rem; font-weight: 800;
+    opacity: 0.12; line-height: 1; margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .course-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+  .course-header p { font-size: 0.85rem; color: var(--muted); }
+  .course-body { padding: 20px 28px 28px; }
+  .course-includes { list-style: none; margin-bottom: 20px; }
+  .course-includes li {
+    font-size: 0.85rem; color: var(--muted); padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .course-includes li::before { content: '→'; color: var(--cyan); flex-shrink: 0; }
+  .course-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .course-price {
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--green);
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--bg2); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .step { text-align: center; padding: 32px 24px; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: #000;
+    margin: 0 auto 20px;
+  }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 0.87rem; color: var(--muted); }
+  .step-connector {
+    display: none;
+  }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+  .contact-cards {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 48px;
+  }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 40px; flex: 1; min-width: 240px; max-width: 320px;
+    transition: transform 0.25s, border-color 0.25s;
+    text-decoration: none; color: var(--white);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .contact-card:hover { transform: translateY(-6px); }
+  .contact-card.wa { border-color: rgba(37,211,102,0.4); }
+  .contact-card.wa:hover { border-color: #25D366; box-shadow: 0 20px 60px rgba(37,211,102,0.2); }
+  .contact-card.tg { border-color: rgba(0,136,204,0.4); }
+  .contact-card.tg:hover { border-color: #0088CC; box-shadow: 0 20px 60px rgba(0,136,204,0.2); }
+  .contact-icon { font-size: 2.8rem; }
+  .contact-card h3 { font-size: 1.1rem; font-weight: 700; }
+  .contact-card p { font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .contact-card .btn-contact {
+    margin-top: 8px; padding: 10px 28px; border-radius: 50px;
+    font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+  }
+  .wa .btn-contact { background: #25D366; color: #000; }
+  .tg .btn-contact { background: #0088CC; color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 48px 6% 32px; text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  footer p { color: var(--muted); font-size: 0.87rem; margin-bottom: 24px; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-bottom { color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); padding-top: 24px; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg2); padding: 20px 6%; border-bottom: 1px solid var(--border); gap: 16px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 28px; }
+    section { padding: 70px 5%; }
+    .contact-card { min-width: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">HP DigiWorld</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Buy Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🟢 Instant Digital Delivery — 100% Free Platform Fees</div>
+  <h1>
+    Premium Digital<br/>
+    <span class="grad-text">Products & Courses</span>
+  </h1>
+  <p>AI Art • E-Books • Planners • Gaming Guides • Anime Packs • Automation Courses. Pay via UPI or PayPal. Get delivered instantly on WhatsApp or Telegram.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-primary">🛍️ Browse Products</a>
+    <a href="https://wa.me/919003186917" target="_blank" class="btn-secondary">💬 WhatsApp Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Digital Products</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Mini Courses</div></div>
+    <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">Instant Delivery</div></div>
+    <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">Platform Fees</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>🎨</span> AI Art Packs</div>
+    <div class="marquee-item"><span>📚</span> E-Books & Guides</div>
+    <div class="marquee-item"><span>⚡</span> Naruto AI Art</div>
+    <div class="marquee-item"><span>📅</span> Digital Planners</div>
+    <div class="marquee-item"><span>🎮</span> Gaming PDFs</div>
+    <div class="marquee-item"><span>🤖</span> AI Automation Courses</div>
+    <div class="marquee-item"><span>💸</span> Side Hustle Guides</div>
+    <div class="marquee-item"><span>🌍</span> UPI & PayPal Accepted</div>
+    <div class="marquee-item"><span>📲</span> WhatsApp Delivery</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span>🎨</span> AI Art Packs</div>
+    <div class="marquee-item"><span>📚</span> E-Books & Guides</div>
+    <div class="marquee-item"><span>⚡</span> Naruto AI Art</div>
+    <div class="marquee-item"><span>📅</span> Digital Planners</div>
+    <div class="marquee-item"><span>🎮</span> Gaming PDFs</div>
+    <div class="marquee-item"><span>🤖</span> AI Automation Courses</div>
+    <div class="marquee-item"><span>💸</span> Side Hustle Guides</div>
+    <div class="marquee-item"><span>🌍</span> UPI & PayPal Accepted</div>
+    <div class="marquee-item"><span>📲</span> WhatsApp Delivery</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label">What We Sell</div>
+  <h2>Digital Products</h2>
+  <p class="section-sub">All products delivered instantly to your WhatsApp or Telegram after payment. No waiting, no shipping.</p>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-icon">⚡</div>
+      <div class="product-tag tag-orange">Anime</div>
+      <h3>Naruto AI Art Pack</h3>
+      <p>50 high-quality Naruto AI-generated artworks. HD wallpapers, fan art, and character art in stunning detail.</p>
+      <div class="product-price"><span class="price-inr">₹149</span><span class="price-usd">/ $4</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want to buy the Naruto AI Art Pack for ₹149" target="_blank" class="btn-buy">Buy on WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🤖</div>
+      <div class="product-tag tag-cyan">E-Book</div>
+      <h3>AI Side Hustle Guide</h3>
+      <p>Complete guide to making ₹10,000-₹50,000/month using free AI tools. Perfect for students and beginners.</p>
+      <div class="product-price"><span class="price-inr">₹299</span><span class="price-usd">/ $8</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want to buy the AI Side Hustle Guide for ₹299" target="_blank" class="btn-buy">Buy on WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">📅</div>
+      <div class="product-tag tag-purple">Planner</div>
+      <h3>Digital Planner 2026</h3>
+      <p>Aesthetic digital planner for GoodNotes, Notion & PDF. Daily, weekly and monthly layouts included.</p>
+      <div class="product-price"><span class="price-inr">₹199</span><span class="price-usd">/ $5</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want to buy the Digital Planner 2026 for ₹199" target="_blank" class="btn-buy">Buy on WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🎮</div>
+      <div class="product-tag tag-green">Gaming</div>
+      <h3>Pro Gaming Tips PDF</h3>
+      <p>Hidden tricks, pro strategies and winning tips for popular mobile and PC games. Updated for 2026.</p>
+      <div class="product-price"><span class="price-inr">₹99</span><span class="price-usd">/ $3</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want to buy the Gaming Tips PDF for ₹99" target="_blank" class="btn-buy">Buy on WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🎨</div>
+      <div class="product-tag tag-pink">AI Art</div>
+      <h3>Custom AI Art Commission</h3>
+      <p>Tell us what you want — anime character, portrait, fantasy scene — and we generate stunning AI art just for you.</p>
+      <div class="product-price"><span class="price-inr">₹299</span><span class="price-usd">/ $8</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want a Custom AI Art Commission for ₹299. Here is what I want:" target="_blank" class="btn-buy">Order on WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">📱</div>
+      <div class="product-tag tag-cyan">Social Media</div>
+      <h3>Instagram Growth Bundle</h3>
+      <p>7-day content calendar, 200+ hashtag sets, caption templates and posting strategy to grow your Instagram fast.</p>
+      <div class="product-price"><span class="price-inr">₹249</span><span class="price-usd">/ $6</span></div>
+      <a href="https://wa.me/919003186917?text=Hi! I want the Instagram Growth Bundle for ₹249" target="_blank" class="btn-buy">Buy on WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="background:var(--bg)">
+  <div class="section-label">Learn & Earn</div>
+  <h2>Mini Courses</h2>
+  <p class="section-sub">Practical step-by-step courses to help you start earning online. No experience needed. Instant PDF delivery.</p>
+  <div class="courses-grid">
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">01</div>
+        <h3>Start Your Digital Store for Free</h3>
+        <p>Build a complete digital product business with zero investment</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>Google Drive + Forms setup</li>
+          <li>WhatsApp auto-delivery system</li>
+          <li>Google Sheets order tracker</li>
+          <li>Telegram bot for automation</li>
+          <li>Getting first 10 customers</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹499 <span style="font-size:0.8rem;color:var(--muted)">/ $12</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 1: Start Your Digital Store for ₹499" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">02</div>
+        <h3>Build a Telegram AI Sales Bot</h3>
+        <p>Create a fully automated sales agent on Telegram for free</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>BotFather setup step by step</li>
+          <li>AI auto-replies using free Groq API</li>
+          <li>Auto product delivery after payment</li>
+          <li>Auto follow-up on unpaid orders</li>
+          <li>Free 24/7 hosting on PythonAnywhere</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹799 <span style="font-size:0.8rem;color:var(--muted)">/ $15</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 2: Telegram AI Bot for ₹799" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">03</div>
+        <h3>Make Money with AI Art</h3>
+        <p>Generate and sell AI art online with zero design skills</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>Best free AI art tools in 2026</li>
+          <li>Creating anime AI art packs</li>
+          <li>Pricing for India vs foreign buyers</li>
+          <li>Selling on WhatsApp & Telegram</li>
+          <li>Building a repeat customer base</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹399 <span style="font-size:0.8rem;color:var(--muted)">/ $10</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 3: Make Money with AI Art for ₹399" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">04</div>
+        <h3>Instagram + Pinterest for Free Customers</h3>
+        <p>Get buyers coming to you daily without paying for ads</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>7-day content posting strategy</li>
+          <li>Writing captions that get DMs</li>
+          <li>Hashtags for India and foreign buyers</li>
+          <li>Pinterest SEO for passive traffic</li>
+          <li>Converting followers into buyers</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹499 <span style="font-size:0.8rem;color:var(--muted)">/ $12</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 4: Instagram + Pinterest for ₹499" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">05</div>
+        <h3>Google Sheets Business Automation</h3>
+        <p>Run your entire business from a free Google Sheet</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>Building an order tracker from scratch</li>
+          <li>Auto WhatsApp link generation formulas</li>
+          <li>Apps Script one-click send button</li>
+          <li>Revenue and sales dashboard</li>
+          <li>Managing business from your phone</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹599 <span style="font-size:0.8rem;color:var(--muted)">/ $15</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 5: Google Sheets Automation for ₹599" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-number">06</div>
+        <h3>Build a Free Business Website</h3>
+        <p>Launch your own professional website with zero cost</p>
+      </div>
+      <div class="course-body">
+        <ul class="course-includes">
+          <li>GitHub Pages and Netlify setup</li>
+          <li>Building a site without coding</li>
+          <li>Adding WhatsApp & Telegram buttons</li>
+          <li>Connecting Instagram and Pinterest</li>
+          <li>Getting your first customer from the site</li>
+        </ul>
+        <div class="course-price-row">
+          <div class="course-price">₹299 <span style="font-size:0.8rem;color:var(--muted)">/ $8</span></div>
+          <a href="https://wa.me/919003186917?text=Hi! I want to buy Course 6: Free Business Website for ₹299" target="_blank" class="btn-buy" style="width:auto;padding:10px 22px">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Simple Process</div>
+  <h2>How It Works</h2>
+  <p class="section-sub">From browsing to receiving your product — it takes less than 5 minutes.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Browse & Choose</h3>
+      <p>Pick a product or course from this page that suits you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Click Buy</h3>
+      <p>Click the Buy button — WhatsApp opens with your order message ready.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Pay Easily</h3>
+      <p>Pay via UPI (India) or PayPal (foreign). Send us your screenshot.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Get Instantly</h3>
+      <p>Receive your product link on WhatsApp or Telegram right away. ✅</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="section-label">Get In Touch</div>
+  <h2>Buy or Ask Anything</h2>
+  <p class="section-sub" style="margin:0 auto 0">Message us directly. We reply fast and deliver instantly.</p>
+  <div class="contact-cards">
+    <a href="https://wa.me/919003186917" target="_blank" class="contact-card wa">
+      <div class="contact-icon">💬</div>
+      <h3>WhatsApp</h3>
+      <p>Chat with us directly. Send order, pay, receive product — all in one place.</p>
+      <span class="btn-contact">Open WhatsApp</span>
+    </a>
+    <a href="https://t.me/HariPrasath" target="_blank" class="contact-card tg">
+      <div class="contact-icon">✈️</div>
+      <h3>Telegram</h3>
+      <p>Message us on Telegram. Join our channel for free product drops and updates.</p>
+      <span class="btn-contact">Open Telegram</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HP DigiWorld</div>
+  <p>Premium digital products & courses delivered instantly via WhatsApp & Telegram.</p>
+  <div class="footer-links">
+    <a href="#products">Products</a>
+    <a href="#courses">Courses</a>
+    <a href="#how">How It Works</a>
+    <a href="https://wa.me/919003186917" target="_blank">WhatsApp</a>
+    <a href="https://t.me/HariPrasath" target="_blank">Telegram</a>
+  </div>
+  <div class="footer-bottom">© 2026 HP DigiWorld — All Rights Reserved | Made with ❤️ in India</div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919003186917" target="_blank" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
